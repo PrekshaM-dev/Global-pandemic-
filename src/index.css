@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-slate-200 antialiased selection:bg-cyber-primary/30 selection:text-white transition-colors duration-300;
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+}
+
+/* Glassmorphism custom classes */
+.glass {
+  background: rgba(19, 30, 53, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 45, 77, 0.7);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-card {
+  @apply glass hover:border-cyber-primary/40 transition-all duration-300 rounded-xl shadow-glow-cyan;
+}
+
+.glass-card-light {
+  @apply glass-light hover:border-cyber-secondary/40 transition-all duration-300 rounded-xl shadow-slate-200/50 shadow-md;
+}
+
+/* Neon glow animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.4), 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(6, 182, 212, 0.7), 0 0 30px rgba(6, 182, 212, 0.4);
+  }
+}
+
+.glow-text-cyan {
+  color: #06b6d4;
+  animation: pulse-glow 3s infinite;
+}
+
+/* Custom Scrollbar for cyber terminal feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cyber-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-border rounded-full hover:bg-cyber-primary/50 transition-colors;
+}
+
+/* Cyber grid background effect */
+.grid-bg {
+  background-image: linear-gradient(rgba(18, 30, 53, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(18, 30, 53, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.grid-bg-light {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
